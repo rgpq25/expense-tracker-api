@@ -2,11 +2,13 @@
 
 ## 1. Purpose
 
-The application will help individual users record personal expenses and income, then understand their financial activity through reports.
+The backend API will help individual users record personal expenses and income, then understand their financial activity through reports.
 
 The primary MVP success criterion is reliable expense recording. Income recording and spending analysis are supporting priorities.
 
-This document defines what the product and its API must support. It does not prescribe how the requirements should be implemented.
+This project delivers the backend API only. It does not deliver a web, mobile, or other client application.
+
+This document defines the user workflows, business rules, and API capabilities that the backend must support. It does not prescribe how the requirements should be implemented.
 
 ## 2. Users And Access
 
@@ -184,14 +186,14 @@ Transaction responses must include:
 
 Validation responses must clearly identify invalid requests, including missing required fields, invalid amounts, excessive decimal precision, missing date/time, wrong category type, and unknown categories.
 
-## 7. User Experience Expectations
+## 7. API Consumer Expectations
 
-- The initial client experience targets desktop web use.
-- Expense and income entry should require minimal effort.
+- API request and response contracts must be clear and consistent for any authorized client.
 - Totals and reports must accurately follow the rules in this document.
-- Validation feedback must be clear and understandable to users.
-- The application should feel responsive during normal use.
-- The application should be reliably available during normal use.
+- Validation responses must clearly explain rejected requests to API consumers.
+- Transaction list APIs must provide the filtering, sorting, pagination, and pagination metadata defined above.
+- Personal data must remain isolated to its owning user in every API area.
+- The API should respond reliably during normal use.
 - There are no numeric performance or availability targets defined for the MVP.
 
 ## 8. MVP Exclusions
@@ -206,8 +208,9 @@ The following are explicitly out of scope for the MVP:
 - Data import or export
 - Household, team, or other shared access
 - Third-party integrations
-- Mobile client requirements
-- Notifications other than password-recovery email
+- Web, mobile, or other client applications
+- User-interface, visual-design, and client-specific accessibility requirements
+- Notifications other than the password-recovery email capability
 - Transaction or category recovery
 - Transaction change history or audit history
 - Text search
