@@ -1,10 +1,10 @@
-package com.renzo.expense_tracker;
+package com.renzo.expense_tracker_api;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class ExpenseTrackerApplicationTests {
+class ExpenseTrackerApiApplicationTests {
 
 	@Test
 	void contextLoads() {
